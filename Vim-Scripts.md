@@ -63,7 +63,7 @@ class Foo                    // line 1
 
 ### Inserting Doxygen Comments
 
-Typing `\d` will insert a Doxygen comment block before the current line. Every block will have `@brief` and `@details` tags. The command then uses the following rules to determine which other tags to add to the block:
+Typing `\d` will insert a Doxygen comment block before the current line. If the code contains the "delete" keyword, the code is assumed to be a deleted class method. The method is surrounded by `/** @cond */` and `/** @endcond */` comments, so Doxygen will not document it. Every other block will have `@brief` and `@details` tags. The command then uses the following rules to determine which other tags to add to the block:
  1. If the word "template" appears in the code, the `@tparam` tag is added for each template parameter.
  1. If parentheses are in the code, it is assumed to be a function and `@param` tags are added, according to these rules:
   1. If "const" appears before the type, `@param[in]` is used.
