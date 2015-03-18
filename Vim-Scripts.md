@@ -1,9 +1,26 @@
-# Installing
+## What Do We Have Here?
+### Colors
+I have a color file for syntax highlighting in Vim. vs2013dark.vim emulates most of the Dark color theme from MS Visual Studio 2013. I say "most of" because some elements from VS cannot be carried over to Vim, and some I've deliberately changed (such as the line numbers).
+
+### Documentation
+The `doc` folder contains the documentation for the Vim plugins, suitable for viewing within Vim.
+
+### Filetype Plugins
+The `ftplugin` folder has tools for editing C++, LaTeX, and Vim code. In addition, the `plugin` directory has some functionality that is for editing code, but is common to all file types. Examples are the comment and uncomment functions, which are called from the file type plugins.
+
+### Syntax
+Syntax definitions for HTML and the C++ STL are in the `syntax` directory. The `after/syntax` directory has a syntax file to modify a bit of C++ syntax highlighting, and to load the STL syntax items.
+
+## Gimme, Gimme, Gimme!
+### Installing the Scripts
 Locate your home Vim configuration. On Linux, this is typically `~/.vim/`. On Windows 7, it's `C:\Users\you\vimfiles\`, where "you" is your username.
 
 If you want the whole thing, copy everything in `vim/` to your home Vim configuration folder. Then copy `vimrc` to `~/.vimrc` (for Linux) or `C:\Users\you\_vimrc` (for Windows 7).
 
-If you only want certain components, copy the desired files to the corresponding location in your home Vim configuration. For example, if you only want the C++ file type plugin, copy `vim/ftplugin/cpp.vim` to `~/.vim/ftplugin/cpp.vim` or `C:\Users\you\vimfiles\ftplugin\cpp.vim`.
+If you only want certain components, copy the desired files to the corresponding location in your home Vim configuration. For example, if you only want the Visual Studio colors, copy `vim/colors/vs2013dark.vim` to `~/.vim/colors/` or `C:\Users\you\vimfiles\colors\`.
+
+### Installing the Documentation
+Strictly speaking, you don't **need** the documentation, but it's recommended. Copy the .txt files corresponding to the Vim scripts you installed to your Vim home's `doc/' directory. Then start Vim and use the command `:helptags ~/.vim/doc/` (or with `c:\users\you\vimfiles\doc` if you use Windows). Now you can use `help $plugin_name` to get help for that plugin. For example, `:help cpp_tools.txt`.
 
 # Colors
 
