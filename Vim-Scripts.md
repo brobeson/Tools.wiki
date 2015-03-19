@@ -1,36 +1,40 @@
 ## What Do We Have Here?
+The files in `vim/` contain enhancements for using Vim. Most of them are centered around editing software code.
+
 ### Colors
 I have a color file for syntax highlighting in Vim. vs2013dark.vim emulates most of the Dark color theme from MS Visual Studio 2013. I say "most of" because some elements from VS cannot be carried over to Vim, and some I've deliberately changed (such as the line numbers).
 
 ### Documentation
-The `doc` folder contains the documentation for the Vim plugins, suitable for viewing within Vim.
+The `vim/vim/doc/` folder contains the documentation for the Vim plugins, suitable for viewing within Vim.
 
 ### Filetype Plugins
-The `ftplugin` folder has tools for editing C++, LaTeX, and Vim code. In addition, the `plugin` directory has some functionality that is for editing code, but is common to all file types. Examples are the comment and uncomment functions, which are called from the file type plugins.
+The `vim/vim/ftplugin/` folder has tools for editing C++, LaTeX, and Vim code. In addition, the `vim/vim/plugin` directory has some functionality that is for editing code, but is common to all file types. Examples are the comment and uncomment functions, which are called from the file type plugins.
 
 ### Syntax
-Syntax definitions for HTML and the C++ STL are in the `syntax` directory. The `after/syntax` directory has a syntax file to modify a bit of C++ syntax highlighting, and to load the STL syntax items.
+Syntax definitions for HTML and the C++ STL are in the `vim/vim/syntax/` directory. The `vim/vim/after/syntax/` directory has a syntax file to modify a bit of C++ syntax highlighting, and to load the STL syntax items.
 
 ## Gimme, Gimme, Gimme!
-### Installing the Scripts
-Locate your home Vim configuration. On Linux, this is typically `~/.vim/`. On Windows 7, it's `C:\Users\you\vimfiles\`, where "you" is your username.
+Locate your home Vim configuration. On Linux, this is typically `~/.vim/`. On Windows 7, it's `C:\Users\you\vimfiles\`, where "you" is your username. Sorry, I'm not sure of the location in OSX, or if it's different on Windows 8. You can try `:echo &rtp` in Vim, and scan the output for your Vim home.
 
+### Installing the Scripts
 If you want the whole thing, copy everything in `vim/` to your home Vim configuration folder. Then copy `vimrc` to `~/.vimrc` (for Linux) or `C:\Users\you\_vimrc` (for Windows 7).
 
-If you only want certain components, copy the desired files to the corresponding location in your home Vim configuration. For example, if you only want the Visual Studio colors, copy `vim/colors/vs2013dark.vim` to `~/.vim/colors/` or `C:\Users\you\vimfiles\colors\`.
+If you only want certain components, copy the desired files to the corresponding location in your home Vim configuration. For example, if you only want the STL syntax items, copy `vim/syntax/stl.vim` to `~/.vim/syntax/` or `C:\Users\you\vimfiles\syntax\`.
+
+### Installing the Color
+Copy `vim/colors/vs2013dark.vim` to `~/.vim/colors/`. Then, in your vimrc file, add the line `colorscheme vs2013dark`.
 
 ### Installing the Documentation
 Strictly speaking, you don't **need** the documentation, but it's recommended. Copy the .txt files corresponding to the Vim scripts you installed to your Vim home's `doc/' directory. Then start Vim and use the command `:helptags ~/.vim/doc/` (or with `c:\users\you\vimfiles\doc` if you use Windows). Now you can use `help $plugin_name` to get help for that plugin. For example, `:help cpp_tools.txt`.
 
-# Colors
-
-I have two color files for syntax highlighting. `mine.vim` is a completely custom set of colors that I've had for years. `vs2013dark.vim` is based off the dark color theme from Visual Studio 2013. To use either color scheme, just download the file to `~/.vim/colors/` (for Linux) or `C:\Users\you\vimfiles\colors` for Windows 7. Sorry, I have no idea where to copy them for OS X or Windows 8.
-
+## The Details
+# codeTools
+This is a general plugin for code editing; it contains some functionality common across the languages that I use.
+ 1. 
 # File Type Plugins
-
 I have filetype plugins for LaTeX, Vim, and C++. All three:
  1. Define a function to generate fold text, then set up some folding options.
- 1. Define functions & commands to comment or uncomment a block of code.
+ 1. Define mappings to comment or uncomment a block of code.
 
 In addition, the C++ plugin:
  1. Defines a function to generate the stub of a Doxygen comment.
